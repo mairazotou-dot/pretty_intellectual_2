@@ -1,0 +1,258 @@
+@view-transition {
+  navigation: auto;
+}
+
+
+
+
+
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background-color: white;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+::selection {
+  color: #ffd2eb;
+  background: #cccccc;
+}
+
+
+
+
+
+/* ---------- Sky background ---------- */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      
+  z-index: -1;           
+  pointer-events: none;   
+  user-select: none;
+}
+
+.bg-video[hidden] {
+  display: none;
+}
+
+
+/* ---------- Flying doves ---------- */
+.birds {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;      
+  z-index: 0;            
+  pointer-events: none;   
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.birds[hidden] {
+  display: none;
+}
+
+
+
+.bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform; 
+}
+
+
+.content {
+  position: relative;     
+  z-index: 1;
+}
+
+
+
+
+
+
+
+
+
+/* nav-bar */
+
+
+.nav-bar {
+  position: fixed;
+  top: 2%;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.nav-links a {
+  display: block;
+  line-height: 0;         
+}
+
+.nav-bar #logo {
+  width: 315px;
+  height: auto;
+  display: block;
+}
+
+.nav-bar #about,
+.nav-bar #member {
+  width: 110px;
+  height: auto;
+  display: block;
+}
+
+.nav-bar #member:hover {
+  filter: brightness(1.1);
+}
+
+
+.nav-bar #about:hover {
+  filter: brightness(1.1);
+}
+
+
+
+
+
+
+
+/* ---------- Background toggles ---------- */
+.bg-controls {
+  position: fixed;
+  top: 42.5%;               
+  left: 30px;
+  z-index: 1000;          
+  font-family: "Times New Roman", Times, serif;
+  color: #000;
+}
+
+
+.bg-controls-title {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight:bold;
+  line-height: 1.4;
+  text-decoration: underline;
+}
+
+.bg-control {
+  margin-bottom: 10px;
+}
+
+.bg-control-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight:normal;
+  line-height: 1.1;
+}
+
+.switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the real checkbox stays for keyboard + screen readers */
+.switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.switch-track {
+  position: relative;
+  box-sizing: border-box;
+  width: 54px;
+  height: 18px;
+  border: 1px solid #a9a9a9;
+  border-radius: 10px;
+  background: linear-gradient(to right, #bdbdbd 0%, #e6e6e6 55%, #f4f4f4 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  width: 21px;
+  height: 21px;
+  margin-top: -10.5px;
+  box-sizing: border-box;
+  border: 1px solid #b5b5b5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f1f1 45%, #c9c9c9 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: left 0.2s ease;
+}
+
+.switch-input:checked + .switch-track .switch-knob {
+  left: calc(100% - 19px);
+}
+
+.switch-input:focus-visible + .switch-track {
+  outline: 2px solid #fbd7ff;
+  outline-offset: 3px;
+}
+
+.switch-state {
+  min-width: 2.2em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #777;
+  line-height: 1;
+}
+
+
+
+
+
+
+
+#copyright{
+  position: absolute;
+  top: 150%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px;
+  text-align: center;
+  font-style: italic;
+  color: #777777 ;
+    padding-bottom: 15px;
+
+}
+
+
+

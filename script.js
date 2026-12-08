@@ -176,11 +176,6 @@
 
 
 
-
-//toggle bubble
-
-
-
 // toggle bubble
 tip.addEventListener('click', (e) => {
   e.stopPropagation();
@@ -197,3 +192,71 @@ document.addEventListener('click', (e) => {
     popup.classList.remove('show');
   }
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//reveals on scroll (starts when Enter is pressed)
+
+const enterButton = document.getElementById('enter');
+const library = document.getElementById('library');
+const revealItems = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.2 });
+
+function setLibrary(open) {
+  library.classList.toggle('open', open);
+  enterButton.setAttribute('aria-expanded', String(open));
+  enterButton.setAttribute('aria-label', open ? 'Close library' : 'Enter library');
+
+  if (open) {
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    observer.disconnect();
+    revealItems.forEach(item => item.classList.remove('visible'));
+  }
+}
+
+enterButton.addEventListener('click', () => {
+  setLibrary(!library.classList.contains('open'));
+});
+
+
+
+//image grid 
+
+
+
+const overlay = document.getElementById("overlay");
+const overlayImg = document.getElementById("overlay-img");
+const lens = document.getElementById("lens");
+
+let zoom = 3; // magnification level
+
+document.querySelectorAll(".imagegrid img").forEach(img => {
+  img.addEventListener("click", () => {
+    if (!overlay || !overlayImg || !lens) return; // no zoom overlay on this page yet
+    overlayImg.src = img.src;
+    lens.style.backgroundImage = `url("${img.src}")`;
+    overlay.classList.add("show");
+  });
+});
+
+function closeOverlay() {
+  overlay.classList.remove("show");
+  lens.classList.remove("active");
+}

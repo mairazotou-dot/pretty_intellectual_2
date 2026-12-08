@@ -14,7 +14,7 @@
 <!-- Sky video -->
 <video class="bg-video" autoplay muted loop playsinline
        disablepictureinpicture tabindex="-1" aria-hidden="true"
-       poster="assets/sky.jpg">
+       poster="assets/sky.png">
   <source src="assets/sky.mp4" type="video/mp4">
 </video>
 
@@ -49,8 +49,9 @@
 
   <h1>Welcome to Pretty Intellectual!</h1>
 
-  <p>A digital library for pretty minds that are academically overwhelmed.</p>
-  <p>Browse cited readings, dissected academic texts and research,<br>in a less intimidating way.</p>
+  <p>A digital library for pretty minds that are<br> academically overwhelmed.</p>
+  <p>Browse cited readings, dissected academic texts<br> 
+    and research, in a less intimidating way.</p>
 
   <p>Happy reading ♡⋆.˚</p>
 
@@ -88,7 +89,7 @@
 
 
 
-<img id="play" src="assets/play.png" alt="play">
+
 
 
 
@@ -114,7 +115,7 @@
 
 
 
-<p id="tip"><u> click for a hot tip! </u></p>
+<p id="tip">Click for a hot tip ♡</p>
 
 
 
@@ -158,8 +159,8 @@
   /* ---------- MOVE AND RESIZE THE PLAYER HERE ---------- */
   #pi-player {
     position: fixed;   /* use "absolute" if it should scroll with the page */
-    left: 2vw;         /* distance from the left (or use "right") */
-    top: 70vh;         /* distance from the top (or use "bottom") */
+    left: 30px;         /* distance from the left (or use "right") */
+    top: 66vh;         /* distance from the top (or use "bottom") */
     width: 20vw;       /* size: the height follows automatically */
     min-width: 260px;
     z-index: 1000;     /* keeps it above the sky and birds */
@@ -319,6 +320,131 @@
   load(0);
 })();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+<button type="button" id="enter" aria-label="Enter library" aria-controls="library" aria-expanded="false">
+  <span class="enter-art">
+    <img class="art-enter" src="buttons/enter.png" alt="enter">
+    <img class="art-close" src="buttons/close.png" alt="close">
+  </span>
+</button>
+
+
+
+
+
+<!--library grid-->
+
+<div class="imagegrid" id="library">
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 1</figcaption></a>
+  </figure>
+
+<figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 2</figcaption></a>
+  </figure>
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 3</figcaption></a>
+  </figure>
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 4</figcaption></a>
+  </figure>
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 5</figcaption></a>
+  </figure>
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+
+<figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+
+  <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+
+
+ <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+ <figure class="reveal">
+   <a href="discourse.html"><img src="books/book_1.png" alt="Book 1">
+    <figcaption>Caption 6</figcaption></a>
+  </figure>
+
+
+
+
+
+</div>
+
+
+
+<p id="copyright">© 2026 Ira Zotou. <br> All rights reserved.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
