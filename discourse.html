@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pretty Intellectual | Discourse</title>
     <link rel="icon" type="image/png" href="assets/b_logo.png">
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="discourse.css">
 </head>
 <body>
 
@@ -63,7 +63,6 @@
     </label>
   </div>
 </div>
-
 
 
 
@@ -171,10 +170,30 @@
   const audio = new Audio();
   const playIcon  = "M6 3l15 9-15 9z";
   const pauseIcon = "M5 3h5v18H5zM14 3h5v18h-5z";
+  const STORAGE_KEY = "pi-player-state";   // same on every page, so they share the state
   let current = 0;
   let messageTimer;
+  let leaving = false;                     // true while the page is being closed
 
   audio.volume = 0.7;
+
+  // ---------- remember where the music is, so the next page can continue ----------
+  function save() {
+    if (leaving) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        song: current,
+        time: audio.currentTime || 0,
+        playing: !audio.paused,
+        volume: audio.volume,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
 
   function showTitle() {
     $("title").textContent = songs[current].title;
@@ -194,6 +213,7 @@
     const wasPlaying = !audio.paused;
     load(current + step);
     if (wasPlaying) play();
+    save();
   }
 
   function changeVolume(step) {
@@ -201,6 +221,7 @@
     $("title").textContent = "volume " + Math.round(audio.volume * 100) + "%";
     clearTimeout(messageTimer);
     messageTimer = setTimeout(showTitle, 1000);
+    save();
   }
 
   const format = s => isFinite(s)
@@ -229,20 +250,53 @@
     if (audio.duration) audio.currentTime = (e.clientX - box.left) / box.width * audio.duration;
   };
 
-  audio.onplay = audio.onpause = setIcon;
-  audio.ontimeupdate = audio.onloadedmetadata = audio.onemptied = update;
-  audio.onended = () => { load(current + 1); play(); };
+  audio.onplay = setIcon;
+  audio.onpause = () => { setIcon(); save(); };
+  audio.ontimeupdate = () => { update(); save(); };
+  audio.onloadedmetadata = audio.onemptied = update;
+  audio.onended = () => { load(current + 1); play(); save(); };
 
-  load(0);
+  // stop saving the moment the page starts closing (the browser pauses audio then)
+  const saveAndLeave = () => { save(); leaving = true; };
+  window.addEventListener("pagehide", saveAndLeave);
+  window.addEventListener("beforeunload", saveAndLeave);
+  window.addEventListener("pageshow", () => { leaving = false; });
+
+  // ---------- start: continue from the saved spot, or begin at song 1 ----------
+  const saved = readState();
+
+  if (saved && songs[saved.song]) {
+    load(saved.song);
+    if (typeof saved.volume === "number") audio.volume = saved.volume;
+
+    // add the time that passed while the new page was loading (only if it was playing)
+    let resumeAt = saved.time;
+    if (saved.playing) resumeAt += Math.min((Date.now() - saved.savedAt) / 1000, 3);
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (isFinite(audio.duration)) audio.currentTime = Math.min(resumeAt, audio.duration - 0.1);
+      update();
+    }, { once: true });
+
+    if (saved.playing) {
+      audio.play().catch(() => {
+        // the browser blocked autoplay: resume on the first click anywhere on the page
+        $("title").textContent = "click to resume ♡";
+        const resume = e => { if (!player.contains(e.target)) { play(); } };
+        document.addEventListener("click", resume);
+        audio.addEventListener("play", () => {
+          document.removeEventListener("click", resume);
+          showTitle();
+        }, { once: true });
+      });
+    }
+  } else {
+    load(0);
+  }
 })();
 </script>
 
 
-<p id="copyright">© 2026 Ira Zotou. <br> All rights reserved.</p>
-
-
-
-<script src="script.js"></script>
 
 
 
@@ -264,6 +318,7 @@
 
 
 
+<script src="discourse.js"></script>
 
 
 
