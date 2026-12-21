@@ -6,7 +6,7 @@
   // Set to true if your gif faces LEFT (so it gets flipped when flying right)
   const GIF_FACES_LEFT = false;
 
-  const GIF = 'assets/dove.gif';
+  const GIF = 'assets/dove.gif';b
 
   // width in px, speed in px/s, dir: 1 = flies right, -1 = flies left,
   // y = rough height on screen (0 = top, 1 = bottom)
