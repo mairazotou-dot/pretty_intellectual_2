@@ -171,3 +171,26 @@
   setSky(load('pi-sky'));
 })();
 
+
+
+
+
+
+
+
+
+
+
+//dropdown menu
+const dropdown = document.querySelector(".dropdown");
+const menu = document.getElementById("menu");
+
+menu.addEventListener("click", (e) => {
+  e.stopPropagation();
+  dropdown.classList.toggle("open");
+});
+
+// close when clicking anywhere else
+document.addEventListener("click", () => {
+  dropdown.classList.remove("open");
+});

@@ -119,8 +119,9 @@ html, body {
   display: block;
 }
 
-.nav-bar #about,
-.nav-bar #member {
+.nav-bar #menu,
+.nav-bar #member,
+.nav-bar #about {
   width: 110px;
   height: auto;
   display: block;
@@ -131,9 +132,97 @@ html, body {
 }
 
 
+.nav-bar #menu:hover {
+  filter: brightness(1.1);
+  cursor: pointer;
+}
+
 .nav-bar #about:hover {
   filter: brightness(1.1);
+  cursor: pointer;}
+
+
+
+  
+.dropdown {
+  position: relative;
+ margin: 0;     
 }
+
+
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;                    
+  transform: translateX(-50%);  
+  padding-top: 5px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+
+
+
+.dropdown.open .dropdown-content {
+  display: flex;
+}
+
+.nav-bar .dropdown a {
+  margin: 0;
+  padding-left: 45px;   
+  padding-right: 45px;
+}
+
+.dropdown-content img {
+  width: 110px;
+  height: auto;
+  display: block;
+}
+
+
+.dropdown-content a:hover {
+  filter: brightness(1.1);
+  cursor: pointer;
+  
+}
+
+
+
+
+/* intro text  */
+
+.description {
+  position: fixed;
+  top: 20%;
+  width: 310px;
+  z-index: 20;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 0 30px;
+}
+
+.description h1 {
+  font-size: 17px;
+  color: #000000;
+   text-decoration: underline;
+}
+
+.description p {
+  font-size: 15px;
+  color: black;
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -144,7 +233,7 @@ html, body {
 /* ---------- Background toggles ---------- */
 .bg-controls {
   position: fixed;
-  top: 42.5%;               
+  top: 58%;               
   left: 30px;
   z-index: 1000;          
   font-family: "Times New Roman", Times, serif;
@@ -240,19 +329,81 @@ html, body {
 
 
 
-#copyright{
+
+
+
+
+#title{
   position: absolute;
-  top: 150%;
+  top: 45%;
+  width: 55%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+
+
+#sections{
+  position: absolute;
+  top:63%;
+  left: 50%;
+  font-size: 20px;
+  font-weight: normal;
+   transform: translate(-50%, -50%);
+  font-family: 'Times New Roman', Times, serif;
+  color: #777;
+  z-index: 1;
+}
+
+
+
+.buttons_sections {
+  position: absolute;
+  top:71%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 15px;
-  text-align: center;
-  font-style: italic;
-  color: #777777 ;
-    padding-bottom: 15px;
-
+  display: flex;
+  justify-content: center;
+  gap: 4px;
 }
+
+.buttons_sections img{
+  width:35px;
+}
+
+.buttons_sections img:hover {
+  filter: brightness(1.1);
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
