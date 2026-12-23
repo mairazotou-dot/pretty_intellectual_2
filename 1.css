@@ -364,53 +364,310 @@ display: inline-flex;
 
 
 
-.notebook{
-position: fixed;
-  top: 63%;               
-  left: 83%;
-  justify-content: center;
-   z-index: 1000; 
+/*notebook*/
+
+.notebook {
+  position: fixed;
+  top: 73%;
+  left: 28px;          /* 16px from the left edge of the screen */
+  margin: 0;
+  z-index: 1000;
 }
 
-.notebook img{
-  width:210px;
-   cursor: pointer;
-   filter: drop-shadow(0 0 9px #ce8cb0);
+.notebook img {
+  display: block;     
+  width: 200px;
+  margin: 0;          
+  cursor: pointer;
+  filter: drop-shadow(0 0 9px #ffffff);
   transition: transform 0.3s ease, filter 0.15s ease-in-out;
-  
 }
 
-
-
-.notebook img:hover{
-transform: scale(1.05);
+.notebook img:hover {
+  transform: scale(1.05);
 }
 
-
-
-
-
-
-.notebook h1{
+.notebook h1 {
   font-family: 'Times New Roman', Times, serif;
-  color: #000000;
-   margin: 0 40px 5px;
   font-size: 17px;
-  font-weight:bold;
+  font-weight: bold;
   line-height: 1.4;
-z-index: 1;
+  color: #000000;
+  text-decoration: underline;
+  margin: 0 0 16px;    /* 16px below the heading only */
 }
 
 
 
 
-.notebook p{
-  font-family: 'Times New Roman', Times, serif;
-  color: #000000;
-   margin: 0 40px 5px;
-  font-size: 15px;
-  font-weight:normal;
-  text-align: center;
+
+
+
+
+
+
+/* ---------- Panel (your PNG) ---------- */
+.panel {
+  position: fixed;
+  top: 15vh;                      /* distance from the top */
+  left: max(25vw, 320px);         /* distance from the left, never over the player */
+  width: max-content;               /* as wide as the PNG */
+  z-index: 1;                       /* above the doves */
+}
+
+.panel-image {
+  display: block;
+  height: 75vh;                     /* PANEL SIZE: the width follows automatically */
+  width: auto;
+}
+
+/* ---------- Text ---------- */
+.panel .content {
+  position: absolute;
+  top: 8.6%;                        /* space for your title */
+  bottom: 4%;
+  left: 5%;
+  right: 12%;                       /* leaves room for the scroll bar */
+  overflow-y: auto;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:12px;
   line-height: 1.4;
-z-index: 1;
+  scrollbar-width: none;            /* hide the normal scroll bar */
+}
+
+
+.panel .content::-webkit-scrollbar {
+  display: none;
+}
+
+.panel .content p {
+  margin: 0 0 1.2em;
+}
+
+.panel .content a {
+  color: #d183ab;
+}
+
+.panel .media {
+  display: flex;
+  gap: 16px;
+}
+
+.panel .picture {
+  width: 65%;
+  aspect-ratio: 4 / 3;
+  align-self: flex-start;
+  flex-shrink: 0;
+  object-fit: cover;
+  border:none;
+}
+
+/* ---------- Scroll bar ---------- */
+.scrollbar {
+  position: absolute;
+  top: 2.7%;
+  right: 5%;
+  width: 4.8%;
+  height: 93%;                      /* SCROLL BAR LENGTH */
+  display: flex;
+  flex-direction: column;
+  background: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.scrollbar.hidden {
+  visibility: hidden;        /* hidden when the text is short */
+}
+
+.arrow {
+  height: 2.4vh;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* triangles */
+.arrow::before {
+  content: "";
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+}
+
+.arrow.up::before   { border-bottom: 7px solid #777;}
+.arrow.down::before { border-top: 7px solid #777;}
+
+
+
+.track {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  right: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #fff ,  #e0d6de);
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;        /* allows dragging on phones */
+}
+
+/* three grip lines in the middle of the thumb */
+.thumb::before {
+  content: "";
+  width: 55%;
+  height: 12px;
+  background: repeating-linear-gradient(#888 0 2px, transparent 2px 5px);
+}
+
+.thumb:active {
+  cursor: grabbing;
+  background:  #e0d6de;
+}
+
+
+
+
+
+
+/*panel 2*/
+
+.panel2 {
+  left: max(55vw, 320px);
+}
+
+.panel2 .panel-image {
+  height: 25vh;        /* panel 1 is 75vh: lower number = smaller panel 2 */
+}
+.panel2 .picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;    /* use the image's own shape, so no cropping */
+  border: none;          /* removes the grey border */
+  margin-bottom: 12px;
+}
+
+
+
+
+/*panel 3*/
+
+.panel3 {
+  top: 42%;
+  left: max(55vw, 320px);
+}
+
+.panel3 .panel-image {
+  height: 48vh;        /* panel 1 is 75vh: lower number = smaller panel 2 */
+}
+.panel3 .picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;    /* use the image's own shape, so no cropping */
+  border: none;          /* removes the grey border */
+  margin-bottom: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Notes pad: only positions, the artwork is your PNGs ---------- */
+.np {
+  position: fixed;
+  right: 20px;                     /* position on the screen */
+  bottom: 10px;
+  width: min(340px, 56vh);         /* PAD SIZE */
+  container-type: inline-size;
+  z-index: 1001;                   /* above the panels and notebook */
+}
+
+.np[hidden] { display: none; }
+
+.np-bg { display: block; width: 100%; height: auto; }
+
+
+.np button {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+
+
+
+.np button img { display: block; width: 100%; height: 100%; }
+
+.np button img:hover {
+
+ filter: brightness(1.1);
+}
+
+
+.np-tabs, .np-text, .np-canvas { position: absolute; }
+
+/* where each piece sits on your artwork */
+.np-close  { right: 14.5%; top: 6.12%; width: 6.69%; height: 4.31%; }
+.np-tabs   { left: 6.81%; top: 13.28%; width: 82.38%; height: 6.00%; }
+.np-type   { left: 6.81%; top: 13.28%; width: 15.88%; height: 6.00%; }
+.np-draw   { left: 22.69%; top: 13.28%; width: 17.31%; height: 6.00%; }
+.np-clear  { left: 10.25%; top: 88.49%; width: 23.38%; height: 4.35%; }
+.np-save   { left: 61.88%; top: 88.01%; width: 23.44%; height: 4.35%; }
+
+/* writing and drawing area */
+.np-text, .np-canvas {
+  left: 7.00%;
+  top: 19.40%;
+  width: 82.00%;
+  height: 66.56%;
+}
+
+.np-text {
+  box-sizing: border-box;
+  padding: 3cqw 4cqw;
+  border: none;
+  resize: none;
+  outline: none;
+  background: transparent;
+  font: 4cqw/1.4 Arial, Helvetica, sans-serif;
+}
+
+.np-canvas {
+  pointer-events: none;           
+  touch-action: none;
+}
+
+.np[data-mode="draw"] .np-canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+
+.np-text::placeholder {
+  color: #d183ab;
 }
