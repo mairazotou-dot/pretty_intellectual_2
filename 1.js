@@ -317,7 +317,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
       <button type="button" class="np-type" data-mode="type" aria-label="Type"></button>
       <button type="button" class="np-draw" data-mode="draw" aria-label="Draw"></button>
 
-      <textarea class="np-text" aria-label="Notes" placeholder="Write here..."></textarea>
+      <textarea class="np-text" aria-label="Notes" placeholder= "⋆˙⟡ Keep notes as you go..."></textarea>
       <canvas class="np-canvas" width="658" height="830"></canvas>
 
       <button type="button" class="np-clear" aria-label="Clear">

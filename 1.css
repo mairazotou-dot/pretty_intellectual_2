@@ -17,8 +17,8 @@ html, body {
 }
 
 ::selection {
-  color: #ffd2eb;
-  background: #cccccc;
+  color: #8291ff;
+  background: #e7e7e7;
 }
 
 
@@ -444,9 +444,17 @@ display: inline-flex;
   margin: 0 0 1.2em;
 }
 
-.panel .content a {
-  color: #d183ab;
+.panel .content h1 {
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  font-family: 'Times New Roman', Times, serif;
+  color: #888;
+font-size: 30px;
+font-weight: normal;
 }
+
+
+
 
 .panel .media {
   display: flex;
@@ -455,7 +463,8 @@ display: inline-flex;
 
 .panel .picture {
   width: 65%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
+  padding-bottom: 1.2em;
   align-self: flex-start;
   flex-shrink: 0;
   object-fit: cover;
@@ -552,6 +561,9 @@ display: inline-flex;
 .panel2 .panel-image {
   height: 25vh;        /* panel 1 is 75vh: lower number = smaller panel 2 */
 }
+.panel2 .content{
+  margin-top:2em ;
+}
 .panel2 .picture {
   display: block;
   width: 100%;
@@ -564,12 +576,29 @@ display: inline-flex;
 
 
 
+
+
 /*panel 3*/
 
 .panel3 {
   top: 42%;
   left: max(55vw, 320px);
 }
+
+
+.panel3 .content{
+  margin-top:2em ;
+}
+
+.panel3 .content h2 {
+  margin-top: 0;
+  margin-bottom: 1.2em;
+  font-family: 'Times New Roman', Times, serif;
+  color: #888;
+font-size: 15px;
+font-weight: normal;
+}
+
 
 .panel3 .panel-image {
   height: 48vh;        /* panel 1 is 75vh: lower number = smaller panel 2 */
@@ -582,6 +611,15 @@ display: inline-flex;
   border: none;          /* removes the grey border */
   margin-bottom: 12px;
 }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -654,7 +692,8 @@ display: inline-flex;
   resize: none;
   outline: none;
   background: transparent;
-  font: 4cqw/1.4 Arial, Helvetica, sans-serif;
+  font-family: Arial;
+  font-size: 13px;
 }
 
 .np-canvas {
@@ -666,6 +705,32 @@ display: inline-flex;
   pointer-events: auto;
   cursor: crosshair;
 }
+
+
+
+
+
+
+
+
+
+.fn-link { color: #d183ab; font-weight: bold; text-decoration: none; padding: 0 3px; }
+
+#note1:target .fn-link,
+#pers_note1:target .fn-link,
+#ref1:target,
+#ref2:target { color: #d183ab; border-radius: 3px; }
+
+
+
+
+#ref1:target,
+#ref2:target { color: #c9c9c9; background: #d183ab; }
+
+#note1:target,
+#pers_note1:target { background: #e7e7e7; color: #d183ab; }
+
+
 
 
 
