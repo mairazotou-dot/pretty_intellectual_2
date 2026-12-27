@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretty Intellectual | Discourse Preface</title>
+    <link rel="icon" type="image/png" href="assets/b_logo.png">
+    <link href="https://fonts.cdnfonts.com/css/aston-script" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="2.css">
+</head>
+<body>
+
+
+
+<!-- Sky video -->
+<video class="bg-video" autoplay muted loop playsinline
+       disablepictureinpicture tabindex="-1" aria-hidden="true"
+       poster="assets/sky.png">
+  <source src="assets/sky.mp4" type="video/mp4">
+</video>
+
+
+
+<!-- birdies-->
+<div class="birds" aria-hidden="true"></div>
+
+
+
+<!-- nav-bar-->
+<div class="nav-bar">
+
+  <a href="discourse.html" class="nav-logo">
+    <img id="logo" src="assets/discourse.png" alt="logo">
+  </a>
+
+  <div class="nav-links">
+    
+ 
+
+
+
+    <div class="dropdown">
+      <img id="menu" src="buttons/menu.png" alt="menu">
+      <div class="dropdown-content">
+        <a href="research.html"><img src="buttons/research.png" alt="research"></a>
+        <a href="citations.html"><img src="buttons/citations.png" alt="citations"></a>
+        <a href="about.html"><img id="about" src="buttons/about.png" alt="about"></a>
+    <a href="membership.html"><img id="member" src="buttons/member.png" alt="membership"></a>
+        <a href="index.html"><img id="library" src="buttons/libray.png" alt="library"></a>
+
+      </div>
+    </div>
+
+
+    
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- Background toggles -->
+<div class="bg-controls">
+  <h2 class="bg-controls-title">Background</h2>
+
+  <div class="bg-control">
+    <span class="bg-control-label" id="birds-label">Birds:</span>
+    <label class="switch-row">
+      <input type="checkbox" id="toggle-birds" class="switch-input" aria-labelledby="birds-label" checked>
+      <span class="switch-track"><span class="switch-knob"></span></span>
+      <span class="switch-state" id="birds-state">ON</span>
+    </label>
+  </div>
+
+  <div class="bg-control">
+    <span class="bg-control-label" id="sky-label">Sky:</span>
+    <label class="switch-row">
+      <input type="checkbox" id="toggle-sky" class="switch-input" aria-labelledby="sky-label" checked>
+      <span class="switch-track"><span class="switch-knob"></span></span>
+      <span class="switch-state" id="sky-state">ON</span>
+    </label>
+  </div>
+</div>
+
+
+
+
+
+
+
+<style>
+  /* ---------- MOVE AND RESIZE THE PLAYER HERE ---------- */
+  #pi-player {
+    position: fixed;   /* use "absolute" if it should scroll with the page */
+    left: 30px;         /* distance from the left (or use "right") */
+    top: 45vh;         /* distance from the top (or use "bottom") */
+    width: 17vw;       /* size: the height follows automatically */
+    min-width: 260px;
+    z-index: 1000;     /* keeps it above the sky and birds */
+  }
+
+  /* ---------- the rest can stay as it is ---------- */
+  #pi-player { aspect-ratio: 1451 / 506; container-type: inline-size; user-select: none; }
+  #pi-player .pi-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  #pi-player .pi-btn {
+    all: unset;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #cbcbcb;
+    transition: color .15s;
+  }
+  #pi-player .pi-btn:hover { color: #c58fa8; }
+  #pi-player .pi-btn:active { transform: translate(-50%, -50%) scale(.9); }
+  #pi-player .pi-btn:focus-visible { outline: 2px solid #c58fa8; }
+  #pi-player .pi-btn svg { width: 100%; height: 100%; fill: currentColor; }
+
+  /* button positions, measured from your artwork */
+  #pi-player .pi-up   { left: 17.2%; top: 25.9%; width: 6%;  height: 13%; }
+  #pi-player .pi-down { left: 17.2%; top: 77.3%; width: 6%;  height: 13%; }
+  #pi-player .pi-prev { left: 7.9%;  top: 51.8%; width: 5%;  height: 12%; }
+  #pi-player .pi-next { left: 25.9%; top: 51.8%; width: 5%;  height: 12%; }
+  #pi-player .pi-play { left: 17.2%; top: 51%;   width: 10.4%; height: 28%; }
+  #pi-player .pi-play svg { width: 50%; height: 50%; }
+
+  /* label above the player: it moves along with it */
+  #pi-player .pi-label {font-size: 17px; font-weight: bold; position: absolute; bottom: 100%; left: 0; margin: 0 0 16px; }
+
+  /* the screen */
+  #pi-player .pi-screen {
+    position: absolute;
+    left: 38%; top: 12%; width: 53%; height: 76%;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 2cqw;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    color: #8d6b7b;
+  }
+  #pi-player .pi-title { font-size: 4.2cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pi-player .pi-bar { height: 1.4cqw; background: #ddd3da; border-radius: 99px; overflow: hidden; cursor: pointer; }
+  #pi-player .pi-fill { height: 100%; width: 0; background: #c58fa8; }
+  #pi-player .pi-time { font-size: 2.8cqw; }
+</style>
+
+<div id="pi-player">
+  <p class="pi-label"><u>Music player</u></p>
+
+  <!-- your PNG without the button icons -->
+  <img class="pi-bg" src="assets/player.png" alt="">
+
+  <button type="button" class="pi-btn pi-up" aria-label="Volume up">
+    <svg viewBox="0 0 24 24"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-down" aria-label="Volume down">
+    <svg viewBox="0 0 24 24"><path d="M2 10h20v4H2z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-prev" aria-label="Previous song">
+    <svg viewBox="0 0 24 14"><path d="M11 0v14L0 7zM23 0v14L12 7z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-next" aria-label="Next song">
+    <svg viewBox="0 0 24 14"><path d="M1 0l11 7-11 7zM13 0l11 7-11 7z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-play" aria-label="Play">
+    <svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>
+  </button>
+
+  <div class="pi-screen">
+    <div class="pi-title"></div>
+    <div class="pi-bar"><div class="pi-fill"></div></div>
+    <div class="pi-time">0:00 / 0:00</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- YOUR SONGS: edit titles here, add one line per song ----------
+  const songs = [
+    { title: "zen mode ♡", file: "music/zen.mp3" },
+    { title: "Angel of My Dreams ♡", file: "music/Angel.mp3" },
+    // { title: "second song", file: "music/secondsong.mp3" },
+  ];
+
+  const player = document.getElementById("pi-player");
+  const $ = name => player.querySelector(".pi-" + name);
+  const audio = new Audio();
+  const playIcon  = "M6 3l15 9-15 9z";
+  const pauseIcon = "M5 3h5v18H5zM14 3h5v18h-5z";
+  const STORAGE_KEY = "pi-player-state";   // same on every page, so they share the state
+  let current = 0;
+  let messageTimer;
+  let leaving = false;                     // true while the page is being closed
+
+  audio.volume = 0.7;
+
+  // ---------- remember where the music is, so the next page can continue ----------
+  function save() {
+    if (leaving) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        song: current,
+        time: audio.currentTime || 0,
+        playing: !audio.paused,
+        volume: audio.volume,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
+
+  function showTitle() {
+    $("title").textContent = songs[current].title;
+  }
+
+  function load(index) {
+    current = (index + songs.length) % songs.length;
+    audio.src = songs[current].file;
+    showTitle();
+  }
+
+  function play() {
+    audio.play().catch(() => { $("title").textContent = "can't play this file"; });
+  }
+
+  function skip(step) {
+    const wasPlaying = !audio.paused;
+    load(current + step);
+    if (wasPlaying) play();
+    save();
+  }
+
+  function changeVolume(step) {
+    audio.volume = Math.min(1, Math.max(0, Math.round((audio.volume + step) * 10) / 10));
+    $("title").textContent = "volume " + Math.round(audio.volume * 100) + "%";
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(showTitle, 1000);
+    save();
+  }
+
+  const format = s => isFinite(s)
+    ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0")
+    : "0:00";
+
+  function update() {
+    $("fill").style.width = (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + "%";
+    $("time").textContent = format(audio.currentTime) + " / " + format(audio.duration);
+  }
+
+  function setIcon() {
+    $("play").querySelector("path").setAttribute("d", audio.paused ? playIcon : pauseIcon);
+    $("play").setAttribute("aria-label", audio.paused ? "Play" : "Pause");
+  }
+
+  $("play").onclick = () => audio.paused ? play() : audio.pause();
+  $("prev").onclick = () => skip(-1);
+  $("next").onclick = () => skip(1);
+  $("up").onclick   = () => changeVolume(0.1);
+  $("down").onclick = () => changeVolume(-0.1);
+
+  // click the progress bar to jump through the song
+  $("bar").onclick = e => {
+    const box = $("bar").getBoundingClientRect();
+    if (audio.duration) audio.currentTime = (e.clientX - box.left) / box.width * audio.duration;
+  };
+
+  audio.onplay = setIcon;
+  audio.onpause = () => { setIcon(); save(); };
+  audio.ontimeupdate = () => { update(); save(); };
+  audio.onloadedmetadata = audio.onemptied = update;
+  audio.onended = () => { load(current + 1); play(); save(); };
+
+  // stop saving the moment the page starts closing (the browser pauses audio then)
+  const saveAndLeave = () => { save(); leaving = true; };
+  window.addEventListener("pagehide", saveAndLeave);
+  window.addEventListener("beforeunload", saveAndLeave);
+  window.addEventListener("pageshow", () => { leaving = false; });
+
+  // ---------- start: continue from the saved spot, or begin at song 1 ----------
+  const saved = readState();
+
+  if (saved && songs[saved.song]) {
+    load(saved.song);
+    if (typeof saved.volume === "number") audio.volume = saved.volume;
+
+    // add the time that passed while the new page was loading (only if it was playing)
+    let resumeAt = saved.time;
+    if (saved.playing) resumeAt += Math.min((Date.now() - saved.savedAt) / 1000, 3);
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (isFinite(audio.duration)) audio.currentTime = Math.min(resumeAt, audio.duration - 0.1);
+      update();
+    }, { once: true });
+
+    if (saved.playing) {
+      audio.play().catch(() => {
+        // the browser blocked autoplay: resume on the first click anywhere on the page
+        $("title").textContent = "click to resume ♡";
+        const resume = e => { if (!player.contains(e.target)) { play(); } };
+        document.addEventListener("click", resume);
+        audio.addEventListener("play", () => {
+          document.removeEventListener("click", resume);
+          showTitle();
+        }, { once: true });
+      });
+    }
+  } else {
+    load(0);
+  }
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+<div class="buttons_sections">
+  <p>Sections</p>
+  <a href="1.html" data-label="Preface"><img src="buttons/1.png" alt="preface"></a>
+  <a href="2.html" data-label="Section 2"><img src="buttons/2.png" alt="section 2" class="active"></a>
+  <a href="3.html" data-label="Section 3"><img src="buttons/3.png" alt="section 3"></a>
+  <a href="4.html" data-label="Section 4"><img src="buttons/4.png" alt="section 4"></a>
+  <a href="5.html" data-label="Section 5"><img src="buttons/5.png" alt="section 5"></a>
+</div>
+
+
+
+
+
+
+
+<div class="notebook">
+  <h1>Notebook݁</h1>
+    <img src="assets/note2.png" alt="note">
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--panel1-->
+
+<div class="panel">
+  
+    <img class="panel-image" src="assets/p2.png" alt="preface">
+
+    <div class="panel-body">
+     
+      <div class="content" id="content" tabindex="0">
+        <h1>Preface</h1>
+        
+    <p><i>Barbarus hic ego sum, qui non intelligor illis.<br>- Ovid <sup><a class="fn-link" id="ref1" href="#note1">1</a></sup></i></p>
+<p>The following pages contain a discussion of one of the most sublime and interesting of all moral
+questions. It is not concerned, however, with those metaphysical subtleties, which of late have
+found their way into every department of literature, and from which even our academic curricula are
+not always free. We have now to do with one of those truths on which the happiness of mankind
+depends.</p>
+<p>I foresee that I shall not readily be forgiven for having taken up the position I have adopted. Setting
+myself up against all that is nowadays most admired, I can expect no less than a universal outcry
+against me: nor is the approbation of a few sensible men enough to make me count on that of the
+public. But I have taken my stand, and I shall be at no pains to please either intellectuals or men of
+the world. There are in all ages men born to be in bondage to the opinions of the society in which
+they live. There are not a few, who to-day play the free-thinker and the philosopher, who would, if
+they had lived in the time of the League, have been no more than fanatics. No author, who has a
+mind to outlive his own age, should write for such readers.</p>
+<p>A word more and I have done. As I did not expect the honour conferred on me, I had, since sending
+in my Discourse, so altered and enlarged it as almost to make it a new work; but in the
+circumstances I have felt bound to publish it just as it was when it received the prize. I have only
+added a few notes, and left two alterations which are easily recognisable, of which the Academy
+possibly might not have approved. The respect, gratitude and even justice I owe to that body
+seemed to me to demand this acknowledgment.
+</p>
+
+
+
+
+
+
+        <div class="media">
+          <img class="picture" src="pictures/rousseau1.jpeg" alt="Description">      </div>
+        
+
+
+
+
+<p>The question before me is, “Whether the Restoration of the arts and sciences has had the effect of
+purifying or corrupting morals.” Which side am I to take? That, gentlemen<sup><a class="fn-link" id="ref2" href="#pers_note1">✦</a></sup>, which becomes an
+honest man, who is sensible of his own ignorance, and thinks himself none the worse for it.</p>
+
+
+<p>I feel the difficulty of treating this subject fittingly, before the tribunal which is to judge of what I
+advance. How can I presume to belittle the sciences before one of the most learned assemblies in
+Europe, to commend ignorance in a famous Academy, and reconcile my contempt for study with
+the respect due to the truly learned?</p>
+<p>I was aware of these inconsistencies, but not discouraged by them. It is not science, I said to myself,
+that I am attacking; it is virtue that I am defending, and that before virtuous men—and goodness is
+even dearer to the good than learning to the learned.</p>
+
+<p>What then have I to fear? The sagacity of the assembly before which I am pleading? That, I
+acknowledge, is to be feared; but rather on account of faults of construction than of the views I
+hold. Just sovereigns have never hesitated to decide against themselves in doubtful cases; and
+indeed the most advantageous situation in which a just claim can be, is that of being laid before a
+just and enlightened arbitrator, who is judge in his own case.</p>
+<p>To this motive, which encouraged me, I may add another which finally decided me. And this is, that
+as I have upheld the cause of truth to the best of my natural abilities, whatever my apparent success,
+there is one reward which cannot fail me. That reward I shall find in the bottom of my heart.</p>
+
+</div>     
+
+
+
+
+      <!--scroll bar -->
+      <div class="scrollbar" id="scrollbar">
+        <button type="button" class="arrow up" id="btnUp" aria-label="Scroll up"></button>
+        <div class="track" id="track">
+          <div class="thumb" id="thumb" role="scrollbar" aria-controls="content"
+               aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <button type="button" class="arrow down" id="btnDown" aria-label="Scroll down"></button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--panel 2-->
+<div class="panel panel2">
+
+  <img class="panel-image" src="assets/visual_panel.png" alt="preface">
+
+
+
+  <div class="content" id="content" tabindex="0">
+    
+
+<p>In the preface, Rousseau poses the main question of his essay: </p>
+
+<p><b>Has the revival of the arts and sciences made people morally better or worse?</b></p>
+
+<p>He acknowledges that his answer is not going to please the majority of people, since he was going against what was considered most admirable at the time, but he is not so concerned about it. He is not writing to impress intellectuals or society in general. Besides, he believes that most people just agree with whatever their era tells them to, so it is not worth writing about something that will be quickly digested and soon forgotten.</p>
+<p>Additionally, he states that he is a bit uncomfortable standing in front of highly educated people and criticizing learning, but he wants to preface that he is not attacking knowledge. He is defending virtue, and moral people care about morality even more than intellectual people care about being intellectual. This essay is for people that care about both. </p>
+<p>Either his writing receives good or bad criticism by the judges or the public, he is content just by expressing  his truth to the best of his abilities. Feeling good about that is reward enough.</p>
+</div>
+
+
+  
+
+
+
+
+    <!--scroll bar -->
+    <div class="scrollbar">
+      <button type="button" class="arrow up" aria-label="Scroll up"></button>
+      <div class="track">
+        <div class="thumb" role="scrollbar" aria-controls="content2"
+             aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+      <button type="button" class="arrow down" aria-label="Scroll down"></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--panel 3-->
+<div class="panel panel3">
+
+  <img class="panel-image" src="assets/panel3.png" alt="preface">
+
+   
+<div class="panel-body">
+
+  <div class="content" id="content" tabindex="0">
+
+
+    <h2>🧷<br>
+      Numbers: author's notes
+    <br>✦: Pretty Intellectual's notes</h2>
+
+
+
+<p id="note1"><sup><a class="fn-link" href="#ref1">1</a></sup> Here I am, a barbarian, because men understand me not.</p>
+
+<p id="pers_note1"><sup><a class="fn-link" href="#ref2">✦</a></sup>Rousseau's salutation reflects the formal writing style of the time, as though he were addressing his judges in person. He is referring to the members of the Academy of Dijon, who judged the prize competition to which he submitted his essay. 
+<br>He never actually stood before them, since he was living in Paris and sent his entry in writing.
+<br>His salutation also adds dramatic effect: an author tells a room full of  highly educated people that education may not be as beneficial to society as they claim it to be.
+</p>
+
+
+
+</div>
+
+
+  
+
+    <!--scroll bar -->
+    <div class="scrollbar">
+      <button type="button" class="arrow up" aria-label="Scroll up"></button>
+      <div class="track">
+        <div class="thumb" role="scrollbar" aria-controls="content2"
+             aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+      <button type="button" class="arrow down" aria-label="Scroll down"></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="2.js"></script>
+
+
+
+
+</body>
+</html>

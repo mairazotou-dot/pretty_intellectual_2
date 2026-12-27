@@ -198,7 +198,7 @@ document.addEventListener("click", () => {
 
 
 
-//panel 
+
 
 //panel (runs once for every .panel on the page)
 
@@ -317,7 +317,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
       <button type="button" class="np-type" data-mode="type" aria-label="Type"></button>
       <button type="button" class="np-draw" data-mode="draw" aria-label="Draw"></button>
 
-      <textarea class="np-text" aria-label="Notes" placeholder= "⋆˙⟡ Keep notes as you go..."></textarea>
+      <textarea class="np-text" aria-label="Notes" placeholder= "⋆˙⟡ Keep notes as you go"></textarea>
       <canvas class="np-canvas" width="658" height="830"></canvas>
 
       <button type="button" class="np-clear" aria-label="Clear">
@@ -386,7 +386,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
   }
 
   function line(from, to) {
-    ctx.strokeStyle = "#ffa0d0";   // pen colour
+    ctx.strokeStyle = "#ffd3e9";   // pen colour
     ctx.lineWidth = 5;             // pen thickness
     ctx.lineCap = "round";
     ctx.beginPath();
