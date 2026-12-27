@@ -504,10 +504,20 @@ display: inline-flex;
 
 .panel .content h1 {
   margin-top: 0.2em;
-  margin-bottom: 0.2em;
+  margin-bottom: 0;
   font-family: 'Times New Roman', Times, serif;
   color: #888;
 font-size: 30px;
+font-weight: normal;
+}
+
+
+.panel .content h2 {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-family: 'Times New Roman', Times, serif;
+  color: #888;
+font-size: 20px;
 font-weight: normal;
 }
 
@@ -785,6 +795,7 @@ font-weight: normal;
 .fn-link { color: #d183ab; font-weight: bold; text-decoration: none; padding: 0 3px; }
 
 #note1:target .fn-link,
+#note2:target .fn-link,
 #pers_note1:target .fn-link,
 #ref1:target,
 #ref2:target { color: #d183ab; border-radius: 3px; }
@@ -796,9 +807,23 @@ font-weight: normal;
 #ref2:target { color: #c9c9c9; background: #d183ab; }
 
 #note1:target,
+#note2:target,
 #pers_note1:target { background: #e7e7e7; color: #d183ab; }
 
 
 
 
 
+
+
+
+
+
+#sec2{
+  position: fixed;
+  top: 17%;
+  left: 26.3%;
+  width: 11.5%;
+  z-index: 2;
+  pointer-events: none;
+}
