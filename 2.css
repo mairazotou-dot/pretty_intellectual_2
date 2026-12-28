@@ -17,7 +17,7 @@ html, body {
 }
 
 ::selection {
-  color: #8291ff;
+  color:#d183ab;
   background: #e7e7e7;
 }
 
@@ -488,7 +488,7 @@ display: inline-flex;
   right: 12%;                       /* leaves room for the scroll bar */
   overflow-y: auto;
   font-family: Arial, Helvetica, sans-serif;
-  font-size:12px;
+  font-size:14px;
   line-height: 1.4;
   scrollbar-width: none;            /* hide the normal scroll bar */
 }
@@ -524,20 +524,35 @@ font-weight: normal;
 
 
 
-.panel .media {
-  display: flex;
-  gap: 16px;
+.panel .art {
+  width: 65%;              
+ margin: 0 auto 1.2em; 
 }
 
-.panel .picture {
-  width: 65%;
-  aspect-ratio: 3 / 4;
-  padding-bottom: 1.2em;
-  align-self: flex-start;
-  flex-shrink: 0;
-  object-fit: cover;
-  border:none;
+.panel .art img {
+  display: block;
+  width: 100%;
+  height: auto;  
+          
 }
+
+.panel .art figcaption {
+  margin-top: 6px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
 
 /* ---------- Scroll bar ---------- */
 .scrollbar {
@@ -794,24 +809,17 @@ font-weight: normal;
 
 .fn-link { color: #d183ab; font-weight: bold; text-decoration: none; padding: 0 3px; }
 
-#note1:target .fn-link,
-#note2:target .fn-link,
-#pers_note1:target .fn-link,
+/* the star or number in panel 1, after you jump back to it */
+#star1:target,
+#star2:target,
 #ref1:target,
-#ref2:target { color: #d183ab; border-radius: 3px; }
+#ref2:target { color: #c9c9c9; background: #d183ab; border-radius: 3px; }
 
-
-
-
-#ref1:target,
-#ref2:target { color: #c9c9c9; background: #d183ab; }
-
+/* the note in panel 3, after you jump to it */
 #note1:target,
 #note2:target,
-#pers_note1:target { background: #e7e7e7; color: #d183ab; }
-
-
-
+#pers_note1:target,
+#pers_note2:target { background: #e7e7e7; color: #d183ab; border-radius: 3px; }
 
 
 
