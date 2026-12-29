@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretty Intellectual | Discourse Part 2a</title>
+    <link rel="icon" type="image/png" href="assets/b_logo.png">
+    <link href="https://fonts.cdnfonts.com/css/aston-script" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="4.css">
+</head>
+<body>
+
+
+
+<!-- Sky video -->
+<video class="bg-video" autoplay muted loop playsinline
+       disablepictureinpicture tabindex="-1" aria-hidden="true"
+       poster="assets/sky.png">
+  <source src="assets/sky.mp4" type="video/mp4">
+</video>
+
+
+
+<!-- birdies-->
+<div class="birds" aria-hidden="true"></div>
+
+
+
+<!-- nav-bar-->
+<div class="nav-bar">
+
+  <a href="discourse.html" class="nav-logo">
+    <img id="logo" src="assets/discourse.png" alt="logo">
+  </a>
+
+  <div class="nav-links">
+    
+ 
+
+
+
+    <div class="dropdown">
+      <img id="menu" src="buttons/menu.png" alt="menu">
+      <div class="dropdown-content">
+     <a href="history.html"><img src="buttons/history.png" alt="history"></a>
+        <a href="citations.html"><img src="buttons/citations.png" alt="citations"></a>
+        <a href="about.html"><img id="about" src="buttons/about.png" alt="about"></a>
+    <a href="membership.html"><img id="member" src="buttons/member.png" alt="membership"></a>
+        <a href="index.html"><img id="library" src="buttons/libray.png" alt="library"></a>
+
+      </div>
+    </div>
+
+
+    
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- Background toggles -->
+<div class="bg-controls">
+  <h2 class="bg-controls-title">Background</h2>
+
+  <div class="bg-control">
+    <span class="bg-control-label" id="birds-label">Birds:</span>
+    <label class="switch-row">
+      <input type="checkbox" id="toggle-birds" class="switch-input" aria-labelledby="birds-label" checked>
+      <span class="switch-track"><span class="switch-knob"></span></span>
+      <span class="switch-state" id="birds-state">ON</span>
+    </label>
+  </div>
+
+  <div class="bg-control">
+    <span class="bg-control-label" id="sky-label">Sky:</span>
+    <label class="switch-row">
+      <input type="checkbox" id="toggle-sky" class="switch-input" aria-labelledby="sky-label" checked>
+      <span class="switch-track"><span class="switch-knob"></span></span>
+      <span class="switch-state" id="sky-state">ON</span>
+    </label>
+  </div>
+</div>
+
+
+
+
+
+
+
+<style>
+  /* ---------- MOVE AND RESIZE THE PLAYER HERE ---------- */
+  #pi-player {
+    position: fixed;   /* use "absolute" if it should scroll with the page */
+    left: 30px;         /* distance from the left (or use "right") */
+    top: 45vh;         /* distance from the top (or use "bottom") */
+    width: 17vw;       /* size: the height follows automatically */
+    min-width: 260px;
+    z-index: 1000;     /* keeps it above the sky and birds */
+  }
+
+  /* ---------- the rest can stay as it is ---------- */
+  #pi-player { aspect-ratio: 1451 / 506; container-type: inline-size; user-select: none; }
+  #pi-player .pi-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  #pi-player .pi-btn {
+    all: unset;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #cbcbcb;
+    transition: color .15s;
+  }
+  #pi-player .pi-btn:hover { color: #c58fa8; }
+  #pi-player .pi-btn:active { transform: translate(-50%, -50%) scale(.9); }
+  #pi-player .pi-btn:focus-visible { outline: 2px solid #c58fa8; }
+  #pi-player .pi-btn svg { width: 100%; height: 100%; fill: currentColor; }
+
+  /* button positions, measured from your artwork */
+  #pi-player .pi-up   { left: 17.2%; top: 25.9%; width: 6%;  height: 13%; }
+  #pi-player .pi-down { left: 17.2%; top: 77.3%; width: 6%;  height: 13%; }
+  #pi-player .pi-prev { left: 7.9%;  top: 51.8%; width: 5%;  height: 12%; }
+  #pi-player .pi-next { left: 25.9%; top: 51.8%; width: 5%;  height: 12%; }
+  #pi-player .pi-play { left: 17.2%; top: 51%;   width: 10.4%; height: 28%; }
+  #pi-player .pi-play svg { width: 50%; height: 50%; }
+
+  /* label above the player: it moves along with it */
+  #pi-player .pi-label {font-size: 17px; font-weight: bold; position: absolute; bottom: 100%; left: 0; margin: 0 0 16px; }
+
+  /* the screen */
+  #pi-player .pi-screen {
+    position: absolute;
+    left: 38%; top: 12%; width: 53%; height: 76%;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 2cqw;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    color: #8d6b7b;
+  }
+  #pi-player .pi-title { font-size: 4.2cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pi-player .pi-bar { height: 1.4cqw; background: #ddd3da; border-radius: 99px; overflow: hidden; cursor: pointer; }
+  #pi-player .pi-fill { height: 100%; width: 0; background: #c58fa8; }
+  #pi-player .pi-time { font-size: 2.8cqw; }
+</style>
+
+<div id="pi-player">
+  <p class="pi-label"><u>Music player</u></p>
+
+  <!-- your PNG without the button icons -->
+  <img class="pi-bg" src="assets/player.png" alt="">
+
+  <button type="button" class="pi-btn pi-up" aria-label="Volume up">
+    <svg viewBox="0 0 24 24"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-down" aria-label="Volume down">
+    <svg viewBox="0 0 24 24"><path d="M2 10h20v4H2z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-prev" aria-label="Previous song">
+    <svg viewBox="0 0 24 14"><path d="M11 0v14L0 7zM23 0v14L12 7z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-next" aria-label="Next song">
+    <svg viewBox="0 0 24 14"><path d="M1 0l11 7-11 7zM13 0l11 7-11 7z"/></svg>
+  </button>
+  <button type="button" class="pi-btn pi-play" aria-label="Play">
+    <svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>
+  </button>
+
+  <div class="pi-screen">
+    <div class="pi-title"></div>
+    <div class="pi-bar"><div class="pi-fill"></div></div>
+    <div class="pi-time">0:00 / 0:00</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- YOUR SONGS: edit titles here, add one line per song ----------
+  const songs = [
+    { title: "zen mode ♡", file: "music/zen.mp3" },
+    { title: "Angel of My Dreams ♡", file: "music/Angel.mp3" },
+    // { title: "second song", file: "music/secondsong.mp3" },
+  ];
+
+  const player = document.getElementById("pi-player");
+  const $ = name => player.querySelector(".pi-" + name);
+  const audio = new Audio();
+  const playIcon  = "M6 3l15 9-15 9z";
+  const pauseIcon = "M5 3h5v18H5zM14 3h5v18h-5z";
+  const STORAGE_KEY = "pi-player-state";   // same on every page, so they share the state
+  let current = 0;
+  let messageTimer;
+  let leaving = false;                     // true while the page is being closed
+
+  audio.volume = 0.7;
+
+  // ---------- remember where the music is, so the next page can continue ----------
+  function save() {
+    if (leaving) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        song: current,
+        time: audio.currentTime || 0,
+        playing: !audio.paused,
+        volume: audio.volume,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
+
+  function showTitle() {
+    $("title").textContent = songs[current].title;
+  }
+
+  function load(index) {
+    current = (index + songs.length) % songs.length;
+    audio.src = songs[current].file;
+    showTitle();
+  }
+
+  function play() {
+    audio.play().catch(() => { $("title").textContent = "can't play this file"; });
+  }
+
+  function skip(step) {
+    const wasPlaying = !audio.paused;
+    load(current + step);
+    if (wasPlaying) play();
+    save();
+  }
+
+  function changeVolume(step) {
+    audio.volume = Math.min(1, Math.max(0, Math.round((audio.volume + step) * 10) / 10));
+    $("title").textContent = "volume " + Math.round(audio.volume * 100) + "%";
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(showTitle, 1000);
+    save();
+  }
+
+  const format = s => isFinite(s)
+    ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0")
+    : "0:00";
+
+  function update() {
+    $("fill").style.width = (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + "%";
+    $("time").textContent = format(audio.currentTime) + " / " + format(audio.duration);
+  }
+
+  function setIcon() {
+    $("play").querySelector("path").setAttribute("d", audio.paused ? playIcon : pauseIcon);
+    $("play").setAttribute("aria-label", audio.paused ? "Play" : "Pause");
+  }
+
+  $("play").onclick = () => audio.paused ? play() : audio.pause();
+  $("prev").onclick = () => skip(-1);
+  $("next").onclick = () => skip(1);
+  $("up").onclick   = () => changeVolume(0.1);
+  $("down").onclick = () => changeVolume(-0.1);
+
+  // click the progress bar to jump through the song
+  $("bar").onclick = e => {
+    const box = $("bar").getBoundingClientRect();
+    if (audio.duration) audio.currentTime = (e.clientX - box.left) / box.width * audio.duration;
+  };
+
+  audio.onplay = setIcon;
+  audio.onpause = () => { setIcon(); save(); };
+  audio.ontimeupdate = () => { update(); save(); };
+  audio.onloadedmetadata = audio.onemptied = update;
+  audio.onended = () => { load(current + 1); play(); save(); };
+
+  // stop saving the moment the page starts closing (the browser pauses audio then)
+  const saveAndLeave = () => { save(); leaving = true; };
+  window.addEventListener("pagehide", saveAndLeave);
+  window.addEventListener("beforeunload", saveAndLeave);
+  window.addEventListener("pageshow", () => { leaving = false; });
+
+  // ---------- start: continue from the saved spot, or begin at song 1 ----------
+  const saved = readState();
+
+  if (saved && songs[saved.song]) {
+    load(saved.song);
+    if (typeof saved.volume === "number") audio.volume = saved.volume;
+
+    // add the time that passed while the new page was loading (only if it was playing)
+    let resumeAt = saved.time;
+    if (saved.playing) resumeAt += Math.min((Date.now() - saved.savedAt) / 1000, 3);
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (isFinite(audio.duration)) audio.currentTime = Math.min(resumeAt, audio.duration - 0.1);
+      update();
+    }, { once: true });
+
+    if (saved.playing) {
+      audio.play().catch(() => {
+        // the browser blocked autoplay: resume on the first click anywhere on the page
+        $("title").textContent = "click to resume ♡";
+        const resume = e => { if (!player.contains(e.target)) { play(); } };
+        document.addEventListener("click", resume);
+        audio.addEventListener("play", () => {
+          document.removeEventListener("click", resume);
+          showTitle();
+        }, { once: true });
+      });
+    }
+  } else {
+    load(0);
+  }
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+<div class="buttons_sections">
+  <p>Sections</p>
+  <a href="1.html" data-label="Preface"><img src="buttons/1.png" alt="preface"></a>
+  <a href="2.html" data-label="Ornaments of the mind"><img src="buttons/2.png" alt="Ornaments of the mind"></a>
+  <a href="3.html" data-label="Historical Evidence"><img src="buttons/3.png" alt="Historical Evidence"></a>
+  <a href="4.html" data-label="When knowledge went wrong"><img src="buttons/4.png" alt="When knowledge went wrong" class="active"></a>
+  <a href="5.html" data-label="Section 5"><img src="buttons/5.png" alt="section 5"></a>
+</div>
+
+
+
+
+
+
+
+<div class="notebook">
+  <h1>Notebook݁</h1>
+    <img src="assets/note3.png" alt="note">
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--panel1-->
+
+<div class="panel">
+  
+    <img class="panel-image" src="assets/panel.png" alt="preface">
+
+    <div class="panel-body">
+     
+      <div class="content" id="content" tabindex="0">
+        <h1>"When knowledge went wrong"</h1>
+            <h2>Part 2-A</h2>
+
+
+<p>
+An ancient tradition passed out of Egypt into Greece, that some god<sup><a class="fn-link" id="star1" href="#pers_note1">✦</a></sup>, who was an enemy to the
+repose of mankind, was the inventor of the sciences.<sup><a class="fn-link" id="ref1" href="#note1">6</a></sup> What must the Egyptians, among whom the
+sciences first arose, have thought of them? And they beheld, near at hand, the sources from which
+they sprang. In fact, whether we turn to the annals of the world, or eke out with philosophical
+investigations the uncertain chronicles of history, we shall not find for human knowledge an origin
+answering to the idea we are pleased to entertain of it at present. Astronomy was born of
+superstition, eloquence of ambition, hatred, falsehood and flattery; geometry of avarice; physics of
+an idle curiosity; and even moral philosophy of human pride. Thus the arts and sciences owe their
+birth to our vices; we should be less doubtful of their advantages, if they had sprung from our
+virtues.
+</p>
+
+
+<figure class="art">
+   <a href="citations.html#prometheus">
+  <img src="pictures/prometheus.jpg" alt="Prometheus Brings Fire to Mankind, Heinrich Füger, 1790 or c.1817
+">
+  </a>
+
+  <figcaption><i>
+Prometheus Brings Fire to Mankind</i><br>
+Heinrich Füger, 1790 or c.1817
+</figcaption>
+</figure>
+
+
+
+<p>Their evil origin is, indeed, but too plainly reproduced in their objects. What would become of the
+arts, were they not cherished by luxury? If men were not unjust, of what use were jurisprudence?
+What would become of history, if there were no tyrants, wars, or conspiracies? In a word, who
+would pass his life in barren speculations, if everybody, attentive only to the obligations of
+humanity and the necessities of nature, spent his whole life in serving his country, obliging his
+friends, and relieving the unhappy? Are we then made to live and die on the brink of that well at the
+bottom of which Truth lies hid? This reflection alone is, in my opinion, enough to discourage at first
+setting out every man who seriously endeavours to instruct himself by the study of philosophy.</p>
+
+
+
+
+
+<p>What a variety of dangers surrounds us! What a number of wrong paths present themselves in the
+investigation of the sciences! Through how many errors, more perilous than truth itself is useful,
+must we not pass to arrive at it? The disadvantages we lie under are evident; for falsehood is
+capable of an infinite variety of combinations; but the truth has only one manner of being. Besides,
+where is the man who sincerely desires to find it? Or even admitting his good will, by what
+characteristic marks is he sure of knowing it? Amid the infinite diversity of opinions where is the
+criterion<sup><a class="fn-link" id="ref2" href="#note2">7</a></sup> by which we may certainly judge of it? Again, what is still more difficult, should we even
+be fortunate enough to discover it, who among us will know how to make right use of it?</p>
+
+
+
+
+
+<figure class="art">
+   <a href="citations.html#truth">
+  <img src="pictures/truth.jpeg" alt="Truth Coming Out of Her Well, Jean-Léon Gérôme, 1896">
+  </a>
+
+  <figcaption><i>
+Truth Coming Out of Her Well</i><br>
+Jean-Léon Gérôme, 1896
+</figcaption>
+</figure>
+
+
+
+
+
+
+
+<p>If our sciences are futile in the objects they propose, they are no less dangerous in the effects they
+produce. Being the effect of idleness, they generate idleness in their turn; and an irreparable loss of
+time is the first prejudice which they must necessarily cause to society. To live without doing some
+good is a great evil as well in the political as in the moral world; and hence every useless citizen
+should be regarded as a pernicious person. Tell me then, illustrious philosophers, of whom we learn
+the ratios in which attraction acts in vacuo; and in the revolution of the planets, the relations of
+spaces traversed in equal times; by whom we are taught what curves have conjugate points, points
+of inflexion, and cusps; how the soul and body correspond, like two clocks, without actual communication; what planets may be inhabited; and what insects reproduce in an extraordinary
+manner. Answer me, I say, you from whom we receive all this sublime information, whether we
+should have been less numerous, worse governed, less formidable, less flourishing, or more
+perverse, supposing you had taught us none of all these fine things.</p>
+
+
+
+<p>Reconsider therefore the importance of your productions; and, since the labours of the most
+enlightened of our learned men and the best of our citizens are of so little utility, tell us what we
+ought to think of that numerous herd of obscure writers and useless littérateurs, who devour without
+any return the substance of the State.</p>
+
+
+
+
+<p>Useless, do I say? Would God they were! Society would be more peaceful, and morals less corrupt.
+But these vain and futile declaimers go forth on all sides, armed with their fatal paradoxes, to sap
+the foundations of our faith, and nullify virtue. They smile contemptuously at such old names as
+patriotism and religion, and consecrate their talents and philosophy to the destruction and
+defamation of all that men hold sacred. Not that they bear any real hatred to virtue or dogma; they
+are the enemies of public opinion alone; to bring them to the foot of the altar, it would be enough to
+banish them to a land of atheists. What extravagancies will not the rage of singularity induce men to
+commit!</p>
+
+</div>
+
+
+
+
+
+
+      <!--scroll bar -->
+      <div class="scrollbar" id="scrollbar">
+        <button type="button" class="arrow up" id="btnUp" aria-label="Scroll up"></button>
+        <div class="track" id="track">
+          <div class="thumb" id="thumb" role="scrollbar" aria-controls="content"
+               aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <button type="button" class="arrow down" id="btnDown" aria-label="Scroll down"></button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--panel 2-->
+<div class="panel panel2">
+
+  <img class="panel-image" src="assets/visual_panel.png" alt="preface">
+
+
+
+  <div class="content" id="content" tabindex="0">
+
+    <p>
+In the first part of Part 2, Rousseau argues that learning and supposed wisdom had flawed origins from the start. He begins with an ancient tradition, passed from Egypt to Greece, that the sciences were the invention of a god that was an enemy of human peace and serenity.
+<p>According to him, every intellectual field emerged from a human flaw, not human virtues:</p>
+
+<p><b>✦ Astronomy</b> from superstition <br>
+<b>✦ Eloquence</b> from ambition, hatred, deception and flattery <br>
+<b>✦ Geometry</b>from greed <br>
+<b>✦ Physics</b> from  pointless curiosity <br>
+<b>✦ Moral philosophy</b> from pride <br>
+
+<p>
+What would be the need of cultivating the arts, if they were not deemed luxurious? What is the practice of law without constant injustice and falsehood? What is history if not an accumulation of tyrants, wars and conspiracies tarnishing our past? </p>
+
+
+<p>He continues that the search for truth is a dangerous path. There are multiple ways to be wrong but only one truth. And even if we do discover that one and only truth, how could we recognise it and more importantly how could we use it? </p>
+<p>He directly mocks intellectuals, questioning what the world would lose if their supposedly brilliant discoveries had never come to fruition. If they know so much about mathematics, astronomy and the laws of nature, why can't they answer the far more profound questions concerning the human function, soul and psyche? </p>
+<p>He argues that scholars who offer nothing really useful to society are not vital to it. Instead, they waste time, corrupt people's morals and use their cleverness to attack faith and virtue.
+</p>
+    
+  </div>
+
+
+  
+
+
+
+
+    <!--scroll bar -->
+    <div class="scrollbar">
+      <button type="button" class="arrow up" aria-label="Scroll up"></button>
+      <div class="track">
+        <div class="thumb" role="scrollbar" aria-controls="content2"
+             aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+      <button type="button" class="arrow down" aria-label="Scroll down"></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--panel 3-->
+<div class="panel panel3">
+
+  <img class="panel-image" src="assets/panel3.png" alt="preface">
+
+   
+<div class="panel-body">
+
+  <div class="content" id="content" tabindex="0">
+
+
+    <h2>🧷<br>
+      Numbers: author's notes
+    <br>✦: Pretty Intellectual's notes</h2>
+
+
+
+<p id="pers_note1"><sup><a class="fn-link" href="#star1">✦</a></sup>
+  Rousseau is referring to the Egyptian deity Theutus. In Plato's Phaedrus, Socrates tells how Theutus, the inventor of numbers, geometry, astronomy, dice and writing, presented his arts to Egyptian King Thamus. Theutus introduced writing as the remedy to the forgetful nature of the human kind. However, the king was sceptical, believing that it would actually weaken their memory instead, and give them only the idea of wisdom rather than its substance.
+Plato does not describe the god as an enemy of human peace, so Rousseau twists the myth a bit. 
+</p>
+
+
+
+<p id="note1"><sup><a class="fn-link" href="#ref1">6</a></sup>
+It is easy to see the allegory in the fable of Prometheus: and it does not appear that the Greeks, who chained
+him to the Caucasus, had a better opinion of him than the Egyptians had of their god Theutus. The Satyr,
+says an ancient fable, the first time he saw a fire, was going to kiss and embrace it; but Prometheus cried out
+to him to forbear, or his beard would rue it. It burns, says he, everything that touches it.
+</p>
+
+
+
+<p id="note2"><sup><a class="fn-link" href="#ref2">7</a></sup>
+The less we know, the more we think we know. The peripatetics doubted of nothing. Did not Descartes
+construct the universe with cubes and vortices? And is there in all Europe one single physicist who does not
+boldly explain the inexplicable mysteries of electricity, which will, perhaps, be for ever the despair of real
+philosophers?
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+  
+
+
+
+    <!--scroll bar -->
+    <div class="scrollbar">
+      <button type="button" class="arrow up" aria-label="Scroll up"></button>
+      <div class="track">
+        <div class="thumb" role="scrollbar" aria-controls="content2"
+             aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+      <button type="button" class="arrow down" aria-label="Scroll down"></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<img id="sec2" src="assets/sec4.png" alt="setion2">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="4.js"></script>
+
+
+
+
+</body>
+</html>
