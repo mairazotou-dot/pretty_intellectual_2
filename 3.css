@@ -812,6 +812,8 @@ font-weight: normal;
 /* the star or number in panel 1, after you jump back to it */
 #star1:target,
 #star2:target,
+#star3:target,
+
 #ref1:target,
 #ref2:target { color: #c9c9c9; background: #d183ab; border-radius: 3px; }
 
@@ -819,7 +821,8 @@ font-weight: normal;
 #note1:target,
 #note2:target,
 #pers_note1:target,
-#pers_note2:target { background: #e7e7e7; color: #d183ab; border-radius: 3px; }
+#pers_note2:target,
+#pers_note3:target { background: #e7e7e7; color: #d183ab; border-radius: 3px; }
 
 
 
