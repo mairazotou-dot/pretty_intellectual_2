@@ -813,6 +813,7 @@ font-weight: normal;
 #star1:target,
 #star2:target,
 #star3:target,
+#star4:target,
 
 #ref1:target,
 #ref2:target,
@@ -824,7 +825,8 @@ font-weight: normal;
 #note3:target,
 #pers_note1:target,
 #pers_note2:target,
-#pers_note3:target { background: #e7e7e7; color: #d183ab; border-radius: 3px; }
+#pers_note3:target,
+#pers_note4:target { background: #e7e7e7; color: #d183ab; border-radius: 3px; }
 
 
 
