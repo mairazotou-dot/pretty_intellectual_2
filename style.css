@@ -156,13 +156,25 @@ html, body {
   color: black;
 }
 
+.description a {
+  font-size: 15px;
+  color: #000000;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.description a:hover {
+  color: #d183ab;
+  text-decoration: underline;
+
+}
 
 
 
 /* ---------- Background toggles ---------- */
 .bg-controls {
   position: fixed;
-  top: 42.5%;               
+  top: 48%;               
   left: 30px;
   z-index: 1000;          
   font-family: "Times New Roman", Times, serif;
@@ -461,10 +473,10 @@ padding-left: 31px;
 
 .imagegrid{
   position: absolute;
-  top: 80%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 40%;
+  width: 42%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 60px;
@@ -472,8 +484,9 @@ padding-left: 31px;
 }
 
 
-
-
+#no{
+  cursor:auto;
+}
 
 /* hidden until Enter is pressed; stays visible while the books fade out */
 .imagegrid {

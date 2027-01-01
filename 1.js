@@ -173,6 +173,47 @@
 
 
 
+// ---------- Text size ----------
+(function () {
+  const range   = document.getElementById('font-range');
+  const smaller = document.getElementById('font-smaller');
+  const bigger  = document.getElementById('font-bigger');
+  const label   = document.getElementById('font-state');
+  if (!range) return;
+
+  function setSize(value) {
+    const size = Math.min(20, Math.max(13, Number(value) || 14));
+    range.value = size;
+    label.textContent = size + 'px';
+    smaller.disabled = size === 13;
+    bigger.disabled = size === 20;
+    document.documentElement.style.setProperty('--panel-font', size + 'px');
+    try { localStorage.setItem('pi-font', size); } catch (e) {}
+    window.dispatchEvent(new Event('resize'));   // updates the panel scroll bars
+  }
+
+  function restore() {
+    let saved = null;
+    try { saved = localStorage.getItem('pi-font'); } catch (e) {}
+    setSize(saved);
+  }
+
+  range.addEventListener('input', () => setSize(range.value));
+  smaller.addEventListener('click', () => setSize(Number(range.value) - 1));
+  bigger.addEventListener('click', () => setSize(Number(range.value) + 1));
+  window.addEventListener('pageshow', (e) => { if (e.persisted) restore(); });  // Back button
+
+  restore();
+})();
+
+
+
+
+
+
+
+
+
 
 
 
@@ -296,7 +337,6 @@ document.querySelectorAll(".panel").forEach((panel) => {
 
 
 
-
 // ---------- Notes pad: add this file to every page ----------
 (function () {
   const TEXT = "pi-notes-text";
@@ -308,6 +348,9 @@ document.querySelectorAll(".panel").forEach((panel) => {
     <div class="np" hidden>
       <img class="np-bg" src="assets/notes_pad.png" alt="Notes">
 
+      <!-- invisible strip over the title bar, used for dragging -->
+      <div class="np-handle" style="position:absolute; left:6.81%; top:4%; width:82.38%; height:9.2%; cursor:grab; touch-action:none;"></div>
+
       <button type="button" class="np-close" aria-label="Close notes">
         <img src="assets/notes_close.png" alt="">
       </button>
@@ -317,7 +360,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
       <button type="button" class="np-type" data-mode="type" aria-label="Type"></button>
       <button type="button" class="np-draw" data-mode="draw" aria-label="Draw"></button>
 
-      <textarea class="np-text" aria-label="Notes" placeholder= "⋆˙⟡ Keep notes as you go"></textarea>
+      <textarea class="np-text" aria-label="Notes" placeholder="⋆˙⟡ Keep notes as you go"></textarea>
       <canvas class="np-canvas" width="658" height="830"></canvas>
 
       <button type="button" class="np-clear" aria-label="Clear">
@@ -329,6 +372,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
     </div>`);
 
   const pad = document.querySelector(".np");
+  const handle = pad.querySelector(".np-handle");
   const text = pad.querySelector(".np-text");
   const canvas = pad.querySelector(".np-canvas");
   const tabs = pad.querySelector(".np-tabs");
@@ -349,9 +393,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
       const drawing = localStorage.getItem(DRAW);
       if (drawing) {
         const img = new Image();
-        img.onload = () => {
-          ctx.drawImage(img, 0, 0);
-        };
+        img.onload = () => ctx.drawImage(img, 0, 0);
         img.src = drawing;
       }
     } catch (e) {}
@@ -360,12 +402,39 @@ document.querySelectorAll(".panel").forEach((panel) => {
   // ----- open and close -----
   function show(open) {
     pad.hidden = !open;
-    try { localStorage.setItem(OPEN, open ? "yes" : "no"); } catch (e) {}
+    store(OPEN, open ? "yes" : "no");
   }
 
   const notebook = document.querySelector(".notebook img");
   if (notebook) notebook.addEventListener("click", () => show(pad.hidden));
   pad.querySelector(".np-close").addEventListener("click", () => show(false));
+
+  // ----- drag by the title bar -----
+  let grab = null;   // where on the pad you took hold of it
+
+  handle.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;   // left click or touch only
+    e.preventDefault();           // no text selection while dragging
+    const box = pad.getBoundingClientRect();
+    grab = { x: e.clientX - box.left, y: e.clientY - box.top };
+    handle.setPointerCapture(e.pointerId);
+    handle.style.cursor = "grabbing";   // closed hand while dragging
+  });
+
+  handle.addEventListener("pointermove", (e) => {
+    if (!grab) return;
+    const maxX = document.documentElement.clientWidth - pad.offsetWidth;
+    const maxY = window.innerHeight - pad.offsetHeight;
+    pad.style.left = Math.max(0, Math.min(e.clientX - grab.x, maxX)) + "px";
+    pad.style.top = Math.max(0, Math.min(e.clientY - grab.y, maxY)) + "px";
+    pad.style.right = "auto";     // override the CSS right/bottom
+    pad.style.bottom = "auto";
+  });
+
+  handle.addEventListener("lostpointercapture", () => {
+    grab = null;
+    handle.style.cursor = "grab";       // open hand again
+  });
 
   // ----- Type / Draw -----
   function setMode(mode) {
@@ -399,7 +468,7 @@ document.querySelectorAll(".panel").forEach((panel) => {
   canvas.addEventListener("pointerdown", (e) => {
     canvas.setPointerCapture(e.pointerId);
     last = point(e);
-    line(last, last);                      // a single click makes a dot
+    line(last, last);              // a single click makes a dot
   });
   canvas.addEventListener("pointermove", (e) => {
     if (!last) return;
@@ -410,12 +479,15 @@ document.querySelectorAll(".panel").forEach((panel) => {
   ["pointerup", "pointercancel"].forEach((type) =>
     canvas.addEventListener(type, () => {
       last = null;
-      saveDrawing();                       // saved after every stroke
+      saveDrawing();               // saved after every stroke
     }));
 
   // ----- buttons -----
   text.addEventListener("input", saveText);   // saved as you type
-  pad.querySelector(".np-save").addEventListener("click", save);
+  pad.querySelector(".np-save").addEventListener("click", () => {
+    save();
+    alert("Your notes are saved 🪽་༘࿐ ");
+  });
   pad.querySelector(".np-clear").addEventListener("click", () => {
     if (!confirm("Clear all your notes? This action cannot be undone.")) return;
     text.value = "";
@@ -428,5 +500,5 @@ document.querySelectorAll(".panel").forEach((panel) => {
 
   load();
   setMode("type");
-  
+  try { pad.hidden = localStorage.getItem(OPEN) !== "yes"; } catch (e) {}
 })();
