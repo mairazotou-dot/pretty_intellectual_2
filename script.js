@@ -176,6 +176,12 @@
 
 
 
+
+
+
+
+
+
 // toggle bubble
 tip.addEventListener('click', (e) => {
   e.stopPropagation();

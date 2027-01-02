@@ -175,3 +175,161 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ---------- Library card maker ----------
+(function () {
+  const nameInput    = document.getElementById('input-name');
+  const surnameInput = document.getElementById('input-surname');
+  const bookInput    = document.getElementById('input-book');
+  const colorInput   = document.getElementById('input-color');
+  if (!nameInput) return;
+
+  function updateCard() {
+    const book = bookInput.selectedOptions[0];
+
+    document.getElementById('card-name').textContent    = nameInput.value || 'Name';
+    document.getElementById('card-surname').textContent = surnameInput.value || 'Surname';
+    document.getElementById('card-title').textContent   = book.text;
+    document.getElementById('card-author').textContent  = book.dataset.author;
+
+    document.querySelector('.cards').style.setProperty('--card-color', colorInput.value);
+  }
+
+  [nameInput, surnameInput, bookInput, colorInput].forEach(function (input) {
+    input.addEventListener('input', updateCard);
+  });
+
+  updateCard();
+})();
+
+
+
+
+
+// ---------- Photo: upload or camera ----------
+(function () {
+  const box       = document.getElementById('card-photo');
+  const fileInput = document.getElementById('input-photo');
+  const uploadBtn = document.getElementById('btn-upload');
+  const cameraBtn = document.getElementById('btn-camera');
+  const snapBtn   = document.getElementById('btn-snap');
+  if (!box || !fileInput) return;
+
+  const placeholder = box.innerHTML;   // "Your photo here!"
+  let photo = null;                    // the chosen picture
+  let stream = null;                   // the running camera
+  let video = null;
+
+  // show the chosen picture, or the placeholder text
+  function showPhoto() {
+    if (!photo) { box.innerHTML = placeholder; return; }
+    const img = document.createElement('img');
+    img.src = photo;
+    img.alt = 'Your photo';
+    box.replaceChildren(img);
+  }
+
+  // cut the middle of the picture to the frame's shape and shrink it
+  function keepPhoto(source, width, height, mirror) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 763;               // same shape as 21.7 x 27.6 mm
+    const ctx = canvas.getContext('2d');
+    const scale = Math.max(canvas.width / width, canvas.height / height);
+    const w = width * scale;
+    const h = height * scale;
+    if (mirror) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(source, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+    photo = canvas.toDataURL('image/jpeg', 0.92);
+  }
+
+  function stopCamera() {
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    snapBtn.disabled = true;
+    cameraBtn.textContent = 'Open Camera';
+    showPhoto();
+  }
+
+  // ----- upload -----
+  uploadBtn.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      keepPhoto(img, img.naturalWidth, img.naturalHeight, false);
+      URL.revokeObjectURL(img.src);
+      stopCamera();
+    };
+    img.onerror = () => alert('This file could not be opened. Try a JPG or PNG.');
+    img.src = URL.createObjectURL(file);
+    fileInput.value = '';              // so the same file can be picked again
+  });
+
+  // ----- camera -----
+  cameraBtn.addEventListener('click', async () => {
+    if (stream) { stopCamera(); return; }
+    cameraBtn.disabled = true;         // while the browser asks permission
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.srcObject = stream;
+      box.replaceChildren(video);
+      await video.play();
+      snapBtn.disabled = false;
+      cameraBtn.textContent = 'Close Camera';
+    } catch (e) {
+      stopCamera();
+      alert('Camera not available. Allow access, or upload a file instead.');
+    }
+    cameraBtn.disabled = false;
+  });
+
+  snapBtn.addEventListener('click', () => {
+    if (!video.videoWidth) return;
+    keepPhoto(video, video.videoWidth, video.videoHeight, true);
+    stopCamera();
+  });
+})();
+
+
+
+
+
+
+
+// ---------- Pattern on / off + which pattern ----------
+(function () {
+  const toggle = document.getElementById('input-pattern');
+  const choice = document.getElementById('input-pattern-type');
+  if (!toggle || !choice) return;
+
+  function update() {
+    const cards = document.querySelector('.cards');
+    if (toggle.checked) cards.dataset.pattern = choice.value;
+    else delete cards.dataset.pattern;
+
+    document.getElementById('pattern-row').hidden = !toggle.checked;   // show the dropdown
+    document.getElementById('pattern-state').textContent = toggle.checked ? 'ON' : 'OFF';
+  }
+
+  toggle.addEventListener('change', update);
+  choice.addEventListener('change', update);
+  update();
+})();
